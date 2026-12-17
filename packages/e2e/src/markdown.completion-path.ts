@@ -14,6 +14,7 @@ export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Wo
       uri: `${workspaceUri}/guide.md`,
     },
   ])
+  // eslint-disable-next-line e2e/prefer-workspace-set-uri -- pinned @lvce-editor/test-with-playwright types only Workspace.setPath, which accepts this URI
   await Workspace.setPath(workspaceUri)
   await Main.openUri(`${workspaceUri}/README.md`)
   await Editor.setCursor(0, 12)
