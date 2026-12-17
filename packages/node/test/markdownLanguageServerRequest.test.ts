@@ -1,9 +1,6 @@
 import { expect, test } from '@jest/globals'
 import { pathToFileURL } from 'node:url'
-import {
-  executeMarkdownLanguageServerRequest,
-  isMarkdownLanguageServerRequest,
-} from '../src/markdownLanguageServerRequest.ts'
+import { executeMarkdownLanguageServerRequest, isMarkdownLanguageServerRequest } from '../src/markdownLanguageServerRequest.ts'
 
 const rootUri = new URL('fixtures/markdownLanguageServerRequest/', import.meta.url).href
 const readmeUri = new URL('README.md', rootUri).href
@@ -26,11 +23,7 @@ test('handles Markdown file watcher requests', async () => {
 })
 
 test('parses the current in-memory Markdown document', async () => {
-  const tokens = (await executeMarkdownLanguageServerRequest(
-    'markdown/parse',
-    { uri: readmeUri },
-    context,
-  )) as readonly {
+  const tokens = (await executeMarkdownLanguageServerRequest('markdown/parse', { uri: readmeUri }, context)) as readonly {
     readonly type: string
   }[]
 
@@ -38,11 +31,7 @@ test('parses the current in-memory Markdown document', async () => {
 })
 
 test('parses temporary Markdown text supplied by the server', async () => {
-  const tokens = (await executeMarkdownLanguageServerRequest(
-    'markdown/parse',
-    { text: '# Temporary' },
-    context,
-  )) as readonly {
+  const tokens = (await executeMarkdownLanguageServerRequest('markdown/parse', { text: '# Temporary' }, context)) as readonly {
     readonly type: string
   }[]
 
@@ -50,21 +39,16 @@ test('parses temporary Markdown text supplied by the server', async () => {
 })
 
 test('reads workspace files as bytes', async () => {
-  const result = (await executeMarkdownLanguageServerRequest(
-    'markdown/fs/readFile',
-    { uri: readmeUri },
-    context,
-  )) as readonly number[]
+  const result = (await executeMarkdownLanguageServerRequest('markdown/fs/readFile', { uri: readmeUri }, context)) as readonly number[]
 
   expect(Buffer.from(result).toString()).toContain('# Workspace heading')
 })
 
 test('reads workspace directories', async () => {
-  const result = (await executeMarkdownLanguageServerRequest(
-    'markdown/fs/readDirectory',
-    { uri: rootUri },
-    context,
-  )) as readonly [string, { readonly isDirectory: boolean }][]
+  const result = (await executeMarkdownLanguageServerRequest('markdown/fs/readDirectory', { uri: rootUri }, context)) as readonly [
+    string,
+    { readonly isDirectory: boolean },
+  ][]
 
   expect(result).toContainEqual(['guide.md', { isDirectory: false }])
   expect(result).toContainEqual(['nested', { isDirectory: true }])
@@ -80,9 +64,7 @@ test('stats workspace files and missing files', async () => {
 })
 
 test('finds Markdown files in the workspace', async () => {
-  await expect(
-    executeMarkdownLanguageServerRequest('markdown/findMarkdownFilesInWorkspace', {}, context),
-  ).resolves.toEqual([
+  await expect(executeMarkdownLanguageServerRequest('markdown/findMarkdownFilesInWorkspace', {}, context)).resolves.toEqual([
     new URL('README.md', rootUri).href,
     new URL('guide.md', rootUri).href,
     new URL('nested/details.markdown', rootUri).href,
@@ -90,11 +72,7 @@ test('finds Markdown files in the workspace', async () => {
 })
 
 test('rejects file requests outside the workspace', async () => {
-  await expect(
-    executeMarkdownLanguageServerRequest(
-      'markdown/fs/readFile',
-      { uri: pathToFileURL('/tmp/outside.md').href },
-      context,
-    ),
-  ).rejects.toThrow('outside the workspace')
+  await expect(executeMarkdownLanguageServerRequest('markdown/fs/readFile', { uri: pathToFileURL('/tmp/outside.md').href }, context)).rejects.toThrow(
+    'outside the workspace',
+  )
 })

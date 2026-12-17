@@ -12,7 +12,6 @@
     "resolveJsonModule": true,
     "assumeChangesOnlyAffectDirectDependencies": true,
     "strict": true,
-    "strictNullChecks": false,
     "composite": true,
     "noImplicitAny": false,
     "allowImportingTsExtensions": false,

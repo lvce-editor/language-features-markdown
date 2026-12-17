@@ -3,10 +3,7 @@ import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { createMessageConnection, type MessageConnection } from 'vscode-jsonrpc/node.js'
 import { markdownLanguageServerConfiguration } from './markdownLanguageServerConfiguration.ts'
-import {
-  executeMarkdownLanguageServerRequest,
-  isMarkdownLanguageServerRequest,
-} from './markdownLanguageServerRequest.ts'
+import { executeMarkdownLanguageServerRequest, isMarkdownLanguageServerRequest } from './markdownLanguageServerRequest.ts'
 
 interface InitializeParams {
   readonly rootUri?: string | null
@@ -46,11 +43,7 @@ languageServer.stderr.pipe(process.stderr)
 const clientConnection = createMessageConnection(process.stdin, process.stdout)
 const serverConnection = createMessageConnection(languageServer.stdout, languageServer.stdin)
 
-const forwardNotification = (
-  connection: Readonly<MessageConnection>,
-  method: string,
-  params: object | readonly unknown[] | undefined,
-): void => {
+const forwardNotification = (connection: Readonly<MessageConnection>, method: string, params: object | readonly unknown[] | undefined): void => {
   void connection.sendNotification(method, params)
 }
 

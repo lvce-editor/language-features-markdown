@@ -14,11 +14,7 @@ const { commitHash } = await sharedProcess.exportStatic({
   root,
 })
 
-await cp(
-  join(root, '.tmp', 'dist'),
-  join(root, 'dist', commitHash, 'extensions', 'builtin.language-features-markdown'),
-  {
-    recursive: true,
-    force: true,
-  },
-)
+await cp(join(root, '.tmp', 'dist'), join(root, 'dist', commitHash, 'extensions', 'builtin.language-features-markdown'), {
+  recursive: true,
+  force: true,
+})

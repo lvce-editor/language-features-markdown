@@ -2,14 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'viewlet.editor-paste-image-markdown'
 
-export const test: Test = async ({
-  ClipBoard,
-  Command,
-  Editor,
-  FileSystem,
-  Main,
-  Workspace,
-}: Readonly<Parameters<Test>[0]>) => {
+export const test: Test = async ({ ClipBoard, Command, Editor, FileSystem, Main, Workspace }: Readonly<Parameters<Test>[0]>) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const markdownDir = `${tmpDir}/notes%20with%20spaces%20%23`
   const markdownUri = `${markdownDir}/notes.md`
@@ -19,10 +12,7 @@ export const test: Test = async ({
   await Workspace.setUri(tmpDir)
   await Main.openUri(markdownUri)
   await ClipBoard.enableMemoryClipBoard()
-  await Command.execute(
-    'ClipBoard.writeImage',
-    new Blob([Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0])], { type: 'image/png' }),
-  )
+  await Command.execute('ClipBoard.writeImage', new Blob([Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0])], { type: 'image/png' }))
   const image = await Command.execute('ClipBoard.readImage')
   if (!image || image.type !== 'image/png') {
     throw new Error('Expected the in-memory clipboard image to be readable')

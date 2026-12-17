@@ -45,10 +45,7 @@ const getWorkspacePath = (uri: string, rootUri: string): string => {
   return targetPath
 }
 
-const getMarkdownText = async (
-  params: Readonly<MarkdownRequestParams>,
-  context: Readonly<MarkdownLanguageServerRequestContext>,
-): Promise<string> => {
+const getMarkdownText = async (params: Readonly<MarkdownRequestParams>, context: Readonly<MarkdownLanguageServerRequestContext>): Promise<string> => {
   if (typeof params.text === 'string') {
     return params.text
   }

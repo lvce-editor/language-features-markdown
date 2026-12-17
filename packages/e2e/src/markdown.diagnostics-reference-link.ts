@@ -16,6 +16,7 @@ const expectedDiagnostics = [
 export const test: Test = async ({ Editor, FileSystem, Main, Settings, Workspace }) => {
   const workspaceUri = await FileSystem.getTmpDir({ scheme: 'file' })
   await FileSystem.writeFile(`${workspaceUri}/README.md`, '[missing][reference]\n')
+  // eslint-disable-next-line e2e/prefer-workspace-set-uri -- pinned @lvce-editor/test-with-playwright types only Workspace.setPath, which accepts this URI
   await Workspace.setPath(workspaceUri)
   await Settings.update({ 'editor.diagnostics': true })
 
@@ -29,6 +30,7 @@ export const test: Test = async ({ Editor, FileSystem, Main, Settings, Workspace
       if (attempt === 49) {
         throw error
       }
+      // eslint-disable-next-line e2e/no-timeouts -- Editor.shouldHaveDiagnostics does not retry and diagnostics arrive asynchronously from the language server
       await new Promise((resolve) => setTimeout(resolve, 100))
     }
   }
