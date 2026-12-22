@@ -27,7 +27,7 @@ test('parses the current in-memory Markdown document', async () => {
     readonly type: string
   }[]
 
-  expect(tokens.map((token) => token.type)).toEqual(['heading_open', 'inline', 'heading_close'])
+  expect(tokens.map((token) => token.type)).toStrictEqual(['heading_open', 'inline', 'heading_close'])
 })
 
 test('parses temporary Markdown text supplied by the server', async () => {
@@ -35,7 +35,7 @@ test('parses temporary Markdown text supplied by the server', async () => {
     readonly type: string
   }[]
 
-  expect(tokens.map((token) => token.type)).toEqual(['heading_open', 'inline', 'heading_close'])
+  expect(tokens.map((token) => token.type)).toStrictEqual(['heading_open', 'inline', 'heading_close'])
 })
 
 test('reads workspace files as bytes', async () => {
@@ -55,7 +55,7 @@ test('reads workspace directories', async () => {
 })
 
 test('stats workspace files and missing files', async () => {
-  await expect(executeMarkdownLanguageServerRequest('markdown/fs/stat', { uri: readmeUri }, context)).resolves.toEqual({
+  await expect(executeMarkdownLanguageServerRequest('markdown/fs/stat', { uri: readmeUri }, context)).resolves.toStrictEqual({
     isDirectory: false,
   })
   await expect(
@@ -64,7 +64,7 @@ test('stats workspace files and missing files', async () => {
 })
 
 test('finds Markdown files in the workspace', async () => {
-  await expect(executeMarkdownLanguageServerRequest('markdown/findMarkdownFilesInWorkspace', {}, context)).resolves.toEqual([
+  await expect(executeMarkdownLanguageServerRequest('markdown/findMarkdownFilesInWorkspace', {}, context)).resolves.toStrictEqual([
     new URL('README.md', rootUri).href,
     new URL('guide.md', rootUri).href,
     new URL('nested/details.markdown', rootUri).href,
